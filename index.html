@@ -1,136 +1,149 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#a91619">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="DGT 3000 Digital">
-  <title>DGT 3000 Digital | Unofficial Simulator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#b5121b">
+  <title>DGT 3000 Digital</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="app">
     <header class="topbar">
-      <span class="brand">DGT 3000 DIGITAL</span>
-      <span class="unofficial">UNOFFICIAL SIMULATOR</span>
+      <div class="brand">
+        <span class="brand-mark">DGT</span>
+        <div>
+          <h1>DGT 3000 <span>Digital</span></h1>
+          <p>CHESS CLOCK</p>
+        </div>
+      </div>
+      <button class="icon-button" id="flipButton" aria-label="Flip clock sides" title="Flip sides">
+        ⇅
+      </button>
     </header>
 
-    <section class="clock-shell">
-      <div class="top-housing">
-        <div class="lever-area">
-          <span>WHITE</span>
-          <button id="lever" class="lever" aria-label="Switch active player">
-            <span class="lever-grip"></span>
+    <section class="clock-area" aria-label="Chess clock">
+      <div class="clock-shell">
+        <div class="clock-top">
+          <span class="model-label">DGT 3000 DIGITAL</span>
+          <span class="status-light" id="statusLight"></span>
+        </div>
+
+        <div class="clock-display">
+          <button class="player-clock" id="blackClock" data-player="black" aria-label="Black clock">
+            <span class="player-label">BLACK</span>
+            <span class="time" id="blackTime">10:00</span>
+            <span class="clock-meta">
+              <span id="blackMoves">0 MOVES</span>
+              <span class="turn-indicator" id="blackIndicator"></span>
+            </span>
           </button>
-          <span>BLACK</span>
+
+          <div class="display-divider">
+            <span></span>
+            <b id="periodLabel">READY</b>
+            <span></span>
+          </div>
+
+          <button class="player-clock" id="whiteClock" data-player="white" aria-label="White clock">
+            <span class="player-label">WHITE</span>
+            <span class="time" id="whiteTime">10:00</span>
+            <span class="clock-meta">
+              <span id="whiteMoves">0 MOVES</span>
+              <span class="turn-indicator" id="whiteIndicator"></span>
+            </span>
+          </button>
+        </div>
+
+        <div class="clock-footer">
+          <span id="modeLabel">10 MINUTES</span>
+          <span id="delayLabel">INCREMENT: 0 SEC</span>
         </div>
       </div>
 
-      <div class="bezel">
-        <div class="lcd">
-          <div class="lcd-top">
-            <span id="modeLeft">TIME</span>
-            <span id="lcdStatus">Ⅱ</span>
-            <span id="modeRight">TIME</span>
-          </div>
-
-          <div class="time-row">
-            <div class="player-display" id="whiteDisplay">
-              <div class="player-label">WHITE ♙</div>
-              <div class="time" id="whiteTime">5:00.0</div>
-              <div class="sub-time" id="whiteSub"></div>
-            </div>
-
-            <div class="lcd-divider"></div>
-
-            <div class="player-display" id="blackDisplay">
-              <div class="player-label">BLACK ♟</div>
-              <div class="time" id="blackTime">5:00.0</div>
-              <div class="sub-time" id="blackSub"></div>
-            </div>
-          </div>
-
-          <div class="lcd-bottom">
-            <span id="periodInfo">PERIOD: 1</span>
-            <span id="optionInfo">OPTION: 01</span>
-            <span id="moveInfo">MOVES: 0</span>
-            <span id="freezeInfo">❄</span>
-          </div>
-        </div>
-
-        <div class="model-label">3000</div>
+      <div class="main-controls">
+        <button class="control-button secondary" id="resetButton">↺ <span>Reset</span></button>
+        <button class="control-button primary" id="startButton">▶ <span>Start</span></button>
+        <button class="control-button secondary" id="pauseButton" disabled>Ⅱ <span>Pause</span></button>
       </div>
 
-      <div class="controls">
-        <button class="hardware-btn" id="prevBtn" aria-label="Previous option">◀</button>
-        <button class="hardware-btn" id="minusBtn" aria-label="Decrease option">−</button>
-        <button class="hardware-btn pause-btn" id="pauseBtn" aria-label="Start or pause">Ⅱ</button>
-        <button class="hardware-btn" id="plusBtn" aria-label="Increase option">+</button>
-        <button class="hardware-btn" id="nextBtn" aria-label="Confirm option">▶</button>
-      </div>
-
-      <div class="lower-controls">
-        <button class="small-btn" id="resetBtn">RESET</button>
-        <button class="small-btn" id="settingsBtn">SETTINGS</button>
-        <button class="small-btn" id="soundBtn">SOUND: ON</button>
-        <button class="small-btn" id="freezeBtn">FREEZE: OFF</button>
-      </div>
-
-      <div class="status-text" id="statusText">SELECT A TIME CONTROL</div>
+      <p class="hint" id="hint">Press Start to begin. Tap the active clock after each move.</p>
     </section>
 
-    <section class="setup-panel" id="setupPanel">
-      <div class="panel-heading">
-        <h2>TIME CONTROL</h2>
-        <span>CONFIGURATION</span>
+    <section class="settings">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">TIME CONTROLS</p>
+          <h2>Choose your game</h2>
+        </div>
+        <span class="settings-tag">SETTINGS</span>
       </div>
 
-      <label for="presetSelect">Preset</label>
-      <select id="presetSelect"></select>
-
-      <div class="custom-grid">
-        <div>
-          <label for="customMinutes">Base time (minutes)</label>
-          <input id="customMinutes" type="number" min="0" max="599" value="10">
-        </div>
-        <div>
-          <label for="customSeconds">Base seconds</label>
-          <input id="customSeconds" type="number" min="0" max="59" value="0">
-        </div>
-        <div>
-          <label for="bonus">Increment / delay (seconds)</label>
-          <input id="bonus" type="number" min="0" max="3600" value="0">
-        </div>
-        <div>
-          <label for="moveLimit">Moves to next period</label>
-          <input id="moveLimit" type="number" min="0" max="500" value="0">
-        </div>
+      <div class="preset-grid" id="presetGrid">
+        <button class="preset active" data-minutes="10" data-increment="0">10 + 0</button>
+        <button class="preset" data-minutes="1" data-increment="0">1 + 0</button>
+        <button class="preset" data-minutes="3" data-increment="0">3 + 0</button>
+        <button class="preset" data-minutes="3" data-increment="2">3 + 2</button>
+        <button class="preset" data-minutes="5" data-increment="0">5 + 0</button>
+        <button class="preset" data-minutes="5" data-increment="3">5 + 3</button>
+        <button class="preset" data-minutes="10" data-increment="5">10 + 5</button>
+        <button class="preset" data-minutes="15" data-increment="10">15 + 10</button>
+        <button class="preset" data-minutes="25" data-increment="0">25 + 0</button>
+        <button class="preset" data-minutes="30" data-increment="0">30 + 0</button>
+        <button class="preset" data-minutes="60" data-increment="0">60 + 0</button>
+        <button class="preset" data-minutes="90" data-increment="30">90 + 30</button>
       </div>
 
-      <label for="modeSelect">Timing method</label>
-      <select id="modeSelect">
-        <option value="TIME">TIME</option>
-        <option value="FISCH">FISCHER</option>
-        <option value="DELAY">BRONSTEIN DELAY</option>
-        <option value="US">US DELAY</option>
-        <option value="BYO">JAPANESE BYO-YOMI</option>
-        <option value="CAN">CANADIAN BYO-YOMI</option>
-        <option value="UPCOUNT">UPCOUNT</option>
-      </select>
+      <div class="manual-panel">
+        <div class="manual-heading">
+          <div>
+            <p class="eyebrow">CUSTOM MODE</p>
+            <h2>Manual settings</h2>
+          </div>
+          <span class="custom-indicator">CUSTOM</span>
+        </div>
 
-      <div class="setup-actions">
-        <button id="applyBtn">APPLY SETTINGS</button>
-        <button id="closeSettingsBtn">CLOSE</button>
+        <div class="input-grid">
+          <label class="setting-field">
+            <span>Starting time</span>
+            <div class="input-wrap">
+              <input id="minutesInput" type="number" min="0" max="599" value="10">
+              <small>MIN</small>
+            </div>
+          </label>
+
+          <label class="setting-field">
+            <span>Seconds</span>
+            <div class="input-wrap">
+              <input id="secondsInput" type="number" min="0" max="59" value="0">
+              <small>SEC</small>
+            </div>
+          </label>
+
+          <label class="setting-field">
+            <span>Increment</span>
+            <div class="input-wrap">
+              <input id="incrementInput" type="number" min="0" max="600" value="0">
+              <small>SEC</small>
+            </div>
+          </label>
+
+          <label class="setting-field">
+            <span>Delay</span>
+            <div class="input-wrap">
+              <input id="delayInput" type="number" min="0" max="600" value="0">
+              <small>SEC</small>
+            </div>
+          </label>
+        </div>
+
+        <button class="apply-button" id="applyButton">Apply custom settings</button>
       </div>
     </section>
 
-    <footer>
+    <footer class="footer">
       <span>DGT 3000 DIGITAL</span>
-      <span>Independent browser-based chess clock</span>
+      <span>UNOFFICIAL CHESS CLOCK</span>
     </footer>
   </main>
 
